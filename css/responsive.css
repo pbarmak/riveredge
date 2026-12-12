@@ -1610,9 +1610,10 @@ html[data-riveredge-theme="dark"] ul.crm-quickSearch-results .ui-state-active {
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: hidden;
     display: flex !important;
     flex-direction: column;
     box-sizing: border-box;
@@ -1640,7 +1641,13 @@ html[data-riveredge-theme="dark"] ul.crm-quickSearch-results .ui-state-active {
   }
   .ui-dialog.crm-container .ui-dialog-buttonpane {
     flex: 0 0 auto;
+    width: 100% !important;
     box-sizing: border-box;
+    padding: 0.6rem 0.75rem calc(1.25rem + env(safe-area-inset-bottom, 0px)) !important;
+    margin: 0 !important;
+  }
+  .ui-dialog.crm-container .ui-resizable-handle {
+    display: none !important;
   }
   .ui-dialog.crm-container .ui-dialog-buttonset {
     display: flex;
@@ -1649,8 +1656,11 @@ html[data-riveredge-theme="dark"] ul.crm-quickSearch-results .ui-state-active {
     float: none !important;
   }
   .ui-dialog.crm-container .ui-dialog-buttonset .ui-button {
-    flex: 1 1 40%;
+    flex: 1 1 30%;
+    min-width: 0;
     margin: 0 !important;
+    padding-left: 0.4rem !important;
+    padding-right: 0.4rem !important;
   }
 
   /* Every table inside a dialog stacks instead of scrolling sideways */

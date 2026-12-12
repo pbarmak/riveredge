@@ -724,4 +724,26 @@
     });
   }
 
+  // Mobile popups: if the page is wider than the screen (layout viewport
+  // larger than the visual viewport), fixed dialogs would be sized/placed
+  // against the wider layout viewport and get cut off.  Publish the visual
+  // viewport rect as css variables so the dialog css can fit what is visible.
+  function syncVisualViewport() {
+    var vv = window.visualViewport;
+    if (!vv) { return; }
+    var r = document.documentElement.style;
+    r.setProperty('--re-vv-left', vv.offsetLeft + 'px');
+    r.setProperty('--re-vv-top', vv.offsetTop + 'px');
+    r.setProperty('--re-vv-width', vv.width + 'px');
+    r.setProperty('--re-vv-height', vv.height + 'px');
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncVisualViewport);
+    window.visualViewport.addEventListener('scroll', syncVisualViewport);
+    syncVisualViewport();
+  }
+  if (window.jQuery) {
+    window.jQuery(document).on('dialogopen', syncVisualViewport);
+  }
+
 }(window, document));

@@ -703,4 +703,25 @@
     fixMergeRows();
   };
 
+  // Mobile popup cards: copy each line-item table header label onto its cells
+  // (data-label) so css can show "label: value" rows inside CiviCRM dialogs.
+  function labelDialogTables(root) {
+    var tables = (root || document).querySelectorAll('.ui-dialog-content table');
+    Array.prototype.forEach.call(tables, function (t) {
+      var heads = t.querySelectorAll('thead th');
+      if (!heads.length) { return; }
+      var labels = Array.prototype.map.call(heads, function (h) { return h.textContent.trim(); });
+      Array.prototype.forEach.call(t.querySelectorAll('tbody tr'), function (tr) {
+        Array.prototype.forEach.call(tr.children, function (c, i) {
+          if (labels[i] && !c.hasAttribute('data-label')) { c.setAttribute('data-label', labels[i]); }
+        });
+      });
+    });
+  }
+  if (window.jQuery) {
+    window.jQuery(document).on('crmLoad crmPopupFormSuccess dialogopen', '.ui-dialog-content', function () {
+      labelDialogTables(this);
+    });
+  }
+
 }(window, document));

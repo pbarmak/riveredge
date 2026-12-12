@@ -1599,3 +1599,110 @@ html[data-riveredge-theme="dark"] ul.crm-quickSearch-results .ui-state-active {
     color: #555;
   }
 }
+
+/* ── Mobile popups (e.g. View Contribution): full-screen card layout ───────
+   jQuery UI sets inline width/left/top, so !important.  Title and buttons stay
+   pinned; the body scrolls vertically only; tables become stacked cards. */
+@media (max-width: 768px) {
+  .ui-dialog.crm-container {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    display: flex !important;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+  .ui-dialog.crm-container .ui-dialog-titlebar {
+    flex: 0 0 auto;
+    white-space: normal;
+  }
+  .ui-dialog.crm-container .ui-dialog-title {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    max-width: calc(100% - 3rem);
+  }
+  .ui-dialog.crm-container .ui-dialog-content {
+    flex: 1 1 auto;
+    height: auto !important;
+    max-height: none !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box;
+    padding: 0.75rem !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ui-dialog.crm-container .ui-dialog-buttonpane {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+  }
+  .ui-dialog.crm-container .ui-dialog-buttonset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    float: none !important;
+  }
+  .ui-dialog.crm-container .ui-dialog-buttonset .ui-button {
+    flex: 1 1 40%;
+    margin: 0 !important;
+  }
+
+  /* Every table inside a dialog stacks instead of scrolling sideways */
+  .ui-dialog-content table,
+  .ui-dialog-content table tbody,
+  .ui-dialog-content table tr,
+  .ui-dialog-content table td,
+  .ui-dialog-content table th {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  .ui-dialog-content table thead { display: none; }
+
+  /* Label/value panels: label small above, value below */
+  .ui-dialog-content table.crm-info-panel tr {
+    padding: 0.5rem 0.25rem;
+    border-bottom: 1px solid var(--crm-c-divider, rgba(128, 128, 128, 0.25));
+  }
+  .ui-dialog-content table.crm-info-panel td.label {
+    font-size: 0.8em;
+    opacity: 0.75;
+    padding: 0 0 0.15rem;
+  }
+  .ui-dialog-content table.crm-info-panel td:not(.label) {
+    font-size: 1.05em;
+    padding: 0;
+  }
+
+  /* Line items / other data tables: each row is a card */
+  .ui-dialog-content table:not(.crm-info-panel) tr {
+    border: 1px solid var(--crm-c-divider, rgba(128, 128, 128, 0.35));
+    border-radius: 8px;
+    margin: 0 0 0.6rem;
+    padding: 0.4rem 0.6rem;
+  }
+  .ui-dialog-content table:not(.crm-info-panel) td,
+  .ui-dialog-content table:not(.crm-info-panel) th {
+    padding: 0.2rem 0;
+    text-align: left !important;
+  }
+  .ui-dialog-content table:not(.crm-info-panel) td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    opacity: 0.75;
+  }
+  .ui-dialog-content img,
+  .ui-dialog-content .crm-container {
+    max-width: 100%;
+  }
+}

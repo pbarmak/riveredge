@@ -744,6 +744,21 @@
   }
   if (window.jQuery) {
     window.jQuery(document).on('dialogopen', syncVisualViewport);
+
+    // If a dialog was opened inside a wrapper that offsets position:fixed
+    // (transform/padding on an ancestor), move it to <body>, then correct any
+    // remaining left offset so the popup is exactly the width of the screen.
+    window.jQuery(document).on('dialogopen', '.ui-dialog-content', function () {
+      if (window.innerWidth > 768) { return; }
+      var dlg = window.jQuery(this).closest('.ui-dialog');
+      if (!dlg.length) { return; }
+      if (dlg.parent()[0] !== document.body) { dlg.appendTo(document.body); }
+      dlg[0].style.removeProperty('--re-dx');
+      var vv = window.visualViewport;
+      var want = vv ? vv.offsetLeft : 0;
+      var dx = want - dlg[0].getBoundingClientRect().left;
+      if (Math.abs(dx) > 1) { dlg[0].style.setProperty('--re-dx', dx + 'px'); }
+    });
   }
 
 }(window, document));

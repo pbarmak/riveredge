@@ -1607,7 +1607,7 @@ html[data-riveredge-theme="dark"] ul.crm-quickSearch-results .ui-state-active {
   .ui-dialog.crm-container {
     position: fixed !important;
     top: var(--re-vv-top, 0px) !important;
-    left: var(--re-vv-left, 0px) !important;
+    left: calc(var(--re-vv-left, 0px) + var(--re-dx, 0px)) !important;
     right: auto !important;
     bottom: auto !important;
     width: var(--re-vv-width, 100%) !important;
